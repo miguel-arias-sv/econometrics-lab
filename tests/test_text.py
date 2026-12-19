@@ -57,7 +57,7 @@ QUOTED = [
     (11, "average says [6.9]%", mean["union"]), (11, "| **+[17.7]%** | +[8.5]% | **[-12.2]%** | +[6.9]% |", wage[.1]["union"], wage[.5]["union"], wage[.95]["union"], mean["union"]),
     (11, "| +[16.3]% | +[43.7]% | +[36.2]% | +[36.0]% |", wage[.1]["degree"], wage[.5]["degree"], wage[.95]["degree"], mean["degree"]),
     (11, "earns $[20] or less, and with a union that limit is $[25]", L[11]["raw"][0][0], L[11]["raw"][1][0]), (11, "than $[71.55] without a union, and more than $[64.10] with one", L[11]["raw"][0][4], L[11]["raw"][1][4]),
-    (12, "one clear bar, [0.21]", L[12]["acf"][0]), (12, "$\\theta = [0.26]$", L[12]["ma"]["theta"]), (12, "($p = [0.38]$; before the model, [0.001])", L[12]["grid"][1]["lb"], L[12]["lb_raw"]), (12, "(a root of [1.00])", L[12]["root"]),
+    (12, "one clear bar, [0.21]", L[12]["acf"][0]), (12, "$\\theta = [0.26]$", L[12]["ma"]["theta"]), (12, "($p = [0.38]$; before the model, [0.001])", L[12]["ma"]["lb"], L[12]["lb_raw"]), (12, "(a root of [1.00])", L[12]["root"]),
     (12, "correlation of about [0.25]", (21 ** 2 - 1) / (2 * (2 * 21 ** 2 + 1))),
     (13, "**+[0.76]** | [-1.01]", market[0]["ols"], market[0]["iv"]), (13, "| [-0.03] | [-1.00] |", market[1]["ols"], market[1]["iv"]), (13, "| [-0.81] | [-1.00] |", market[2]["ols"], market[2]["iv"]),
     (14, "correlation is [0.67]", L[14]["corr"]), (14, "BIC says [1] and AIC says [8]", L[14]["select"]["bic"], L[14]["select"]["aic"]), (14, "first**: [47]%", order["crude first"]), (14, "first**: [1]%", order["gasoline first"]),

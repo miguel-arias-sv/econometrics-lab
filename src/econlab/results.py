@@ -242,13 +242,14 @@ def lesson12():
         for p in range(4):
             for q in range(4):
                 m = ARIMA(y.values, order=(p, 0, q)).fit()
-                grid.append({"p": p, "q": q, "aic": m.aic, "bic": m.bic, "lb": float(acorr_ljungbox(m.resid, lags=[12], model_df=p + q)["lb_pvalue"].iloc[0])})
+                grid.append({"p": p, "q": q, "aic": m.aic, "bic": m.bic})
         ma, ar = ARIMA(y.values, order=(0, 0, 1)).fit(), ARIMA(y.values, order=(1, 0, 0)).fit()
         best = ARIMA(y.values, order=(1, 0, 2)).fit()
     rng = np.random.default_rng(12)
     walk = simulate.monthly_average_of_walk(60_000, rng)
     return {"n": len(y), "sd": y.std(), "acf": a[1:].tolist(), "pacf": pa[1:].tolist(), "band": 1.96 / np.sqrt(len(y)), "grid": grid,
-            "ma": {"c": ma.params[0], "theta": ma.params[1], "se": ma.bse[1], "s2": ma.params[2]}, "ar": {"c": ar.params[0], "phi": ar.params[1], "se": ar.bse[1]},
+            "ma": {"c": ma.params[0], "theta": ma.params[1], "se": ma.bse[1], "s2": ma.params[2],
+                   "lb": float(acorr_ljungbox(ma.resid, lags=[12], model_df=1)["lb_pvalue"].iloc[0])}, "ar": {"c": ar.params[0], "phi": ar.params[1], "se": ar.bse[1]},
             "root": float(np.abs(best.maroots).min()), "lb_raw": float(acorr_ljungbox(y, lags=[12])["lb_pvalue"].iloc[0]), "walk_rho1": float(np.corrcoef(walk[1:], walk[:-1])[0, 1]), "walk_rho2": float(np.corrcoef(walk[2:], walk[:-2])[0, 1]),
             "noise": rng.standard_normal(260).round(2).tolist(), "last": float(y.iloc[-1])}
 
