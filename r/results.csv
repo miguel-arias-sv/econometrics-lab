@@ -1,0 +1,29 @@
+"name","value"
+"1 slope",0.50704135
+"1 r2",0.026810741
+"2 low",0.45390493
+"2 high",0.56017778
+"3 log slope",0.013018668
+"4 age alone",0.17134051
+"4 age with tenure",0.023036555
+"5 joint F",147.73995
+"5 peak",46.510233
+"5 peak se",0.39400342
+"6 chow F",837.5433
+"7 usual se",0.35269834
+"7 robust se",0.37132799
+"8 same month",0.35313825
+"8 total",0.4365285
+"9 lr",4204.8293
+"10 logit public",3.1418609
+"10 probit public",1.8689638
+"10 ordered degree",0.40646822
+"10 first cut",-0.59158798
+"12 theta",0.25575535
+"14 crude to gasoline F",2.2929951
+"14 gasoline to crude F",14.929637
+"15 dollar",-2.0076462
+"15 peg",-3.0217595
+"16 alpha",0.037910409
+"16 beta",0.95165289
+"16 loglik",-932.83377

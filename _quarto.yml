@@ -1,0 +1,81 @@
+project:
+  type: website
+  output-dir: _site
+  render: [index.qmd, connections.md, data.md, references.md, "lessons/*.md"]
+  resources:
+    - assets/data/lab.json
+    - assets/art/*.svg
+    - figures/social-card.png
+
+website:
+  title: "econometrics-lab"
+  site-url: https://miguel-arias-sv.github.io/econometrics-lab/
+  repo-url: https://github.com/miguel-arias-sv/econometrics-lab
+  description: "Econometrics you can move: wages, gasoline and the dollar, with Canadian open data."
+  image: figures/social-card.png
+  image-alt: "Econometrics you can move, with Miguel's cartoon, a cloud of wages and a gasoline pump"
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
+  favicon: assets/art/maple-leaf.svg
+  repo-actions: [source, issue]
+  search: true
+  page-navigation: true
+  bread-crumbs: false
+  sidebar:
+    style: floating
+    logo: assets/art/miguel-head.svg
+    logo-alt: "Miguel's cartoon"
+    contents:
+      - text: "Start here"
+        href: index.qmd
+      - text: "How the lessons connect"
+        href: connections.md
+      - section: "What explains a wage?"
+        contents:
+          - { text: "1 · Simple regression", href: lessons/01-simple-regression.md }
+          - { text: "2 · Intervals and tests", href: lessons/02-intervals-and-tests.md }
+          - { text: "3 · Prediction and shape", href: lessons/03-prediction-and-shape.md }
+          - { text: "4 · Multiple regression", href: lessons/04-multiple-regression.md }
+          - { text: "5 · Joint tests, model choice", href: lessons/05-joint-tests-and-model-choice.md }
+          - { text: "6 · Indicator variables", href: lessons/06-indicator-variables.md }
+          - { text: "7 · Unequal errors", href: lessons/07-heteroskedasticity.md }
+      - section: "What moves the pump?"
+        contents:
+          - { text: "8 · Regression with time", href: lessons/08-time-series-regression.md }
+      - section: "Beyond the average"
+        contents:
+          - { text: "9 · Maximum likelihood", href: lessons/09-maximum-likelihood.md }
+          - { text: "10 · Logit and probit", href: lessons/10-logit-probit.md }
+          - { text: "11 · Quantile regression", href: lessons/11-quantile-regression.md }
+      - section: "Time and systems"
+        contents:
+          - { text: "12 · ARMA models", href: lessons/12-arma.md }
+          - { text: "13 · Causes both ways", href: lessons/13-simultaneous-equations.md }
+          - { text: "14 · VAR", href: lessons/14-var.md }
+          - { text: "15 · Walks and leashes", href: lessons/15-unit-roots-and-cointegration.md }
+          - { text: "16 · Calm and wild days", href: lessons/16-garch.md }
+      - section: "Behind the lab"
+        contents:
+          - { text: "The data", href: data.md }
+          - { text: "References", href: references.md }
+  page-footer:
+    left: "Text CC BY 4.0 · code MIT · built with Quarto"
+    right: "Adapted from Statistics Canada data"
+
+lang: en
+image: https://miguel-arias-sv.github.io/econometrics-lab/figures/social-card.png
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles/theme.scss, styles/rules.scss]
+      dark: [darkly, styles/theme-dark.scss, styles/rules.scss]
+    respect-user-color-scheme: true
+    css: styles/lab.css
+    grid: { sidebar-width: 250px, body-width: 900px, margin-width: 220px }
+    toc: true
+    toc-depth: 2
+    html-math-method: katex
+    code-copy: true
+    link-external-newwindow: true

@@ -1,0 +1,64 @@
+---
+title: "Econometrics you can move"
+toc: false
+---
+
+```{=html}
+<div class="hero-art"><img src="assets/art/hero.svg" alt="Miguel's cartoon between a cloud of wages with a line through it and a gasoline pump with its price" width="1200" height="460"></div>
+<div class="hero">
+  <h2>Sixteen short lessons, two questions, one lab</h2>
+  <p><strong>What explains a wage in Ontario? What moves the price at the pump?</strong> We start with a simple line and finish with
+  the models that measure how nervous the dollar is. Move a slider and see what each method does, and when it fails.</p>
+  <p>The wages, the gasoline prices and the dollars are real: <strong>Canadian open data</strong> from Statistics Canada.</p>
+  <a class="btn btn-primary" href="lessons/01-simple-regression.html">Start with Lesson 1</a>
+  <a class="btn btn-outline-primary" href="https://colab.research.google.com/github/miguel-arias-sv/econometrics-lab/blob/main/notebooks/econometrics-lab.ipynb">Open the notebook in Colab</a>
+  <a class="btn btn-outline-secondary" href="connections.html">How the lessons connect</a>
+</div>
+```
+
+## What explains a wage? {#wages}
+
+```{=html}
+<div class="card-grid">
+  <a class="lesson-card" href="lessons/01-simple-regression.html"><img src="assets/art/lesson-1.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 1</div><div class="ttl">Simple regression</div><div class="dsc">Draw the line through the cloud yourself.</div></div></a>
+  <a class="lesson-card" href="lessons/02-intervals-and-tests.html"><img src="assets/art/lesson-2.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 2</div><div class="ttl">Confidence intervals and tests</div><div class="dsc">Fifty samples at once. How many miss the truth?</div></div></a>
+  <a class="lesson-card" href="lessons/03-prediction-and-shape.html"><img src="assets/art/lesson-3.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 3</div><div class="ttl">Prediction, fit and shape</div><div class="dsc">What will a new worker earn?</div></div></a>
+  <a class="lesson-card" href="lessons/04-multiple-regression.html"><img src="assets/art/lesson-4.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 4</div><div class="ttl">Multiple regression</div><div class="dsc">Add a control and watch an effect disappear.</div></div></a>
+  <a class="lesson-card" href="lessons/05-joint-tests-and-model-choice.html"><img src="assets/art/lesson-5.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 5</div><div class="ttl">Joint tests and choosing a model</div><div class="dsc">At what age is the wage highest?</div></div></a>
+  <a class="lesson-card" href="lessons/06-indicator-variables.html"><img src="assets/art/lesson-6.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 6</div><div class="ttl">Indicator variables</div><div class="dsc">Two groups: another level, another slope.</div></div></a>
+  <a class="lesson-card" href="lessons/07-heteroskedasticity.html"><img src="assets/art/lesson-7.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 7</div><div class="ttl">When the errors are not equal</div><div class="dsc">A 5% test that fails 20% of the time.</div></div></a>
+</div>
+```
+
+## Beyond the average {#beyond}
+
+```{=html}
+<div class="card-grid">
+  <a class="lesson-card" href="lessons/09-maximum-likelihood.html"><img src="assets/art/lesson-9.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 9</div><div class="ttl">Maximum likelihood</div><div class="dsc">Climb to the top of the mountain.</div></div></a>
+  <a class="lesson-card" href="lessons/10-logit-probit.html"><img src="assets/art/lesson-10.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 10</div><div class="ttl">Logit, probit and ordered probit</div><div class="dsc">Model the chance of yes.</div></div></a>
+  <a class="lesson-card" href="lessons/11-quantile-regression.html"><img src="assets/art/lesson-11.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 11</div><div class="ttl">Quantile regression</div><div class="dsc">Who wins with a union: the bottom or the top?</div></div></a>
+</div>
+```
+
+## What moves the price at the pump, and the dollar? {#time}
+
+```{=html}
+<div class="card-grid">
+  <a class="lesson-card" href="lessons/08-time-series-regression.html"><img src="assets/art/lesson-8.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 8</div><div class="ttl">Regression with time</div><div class="dsc">From the oil well to the pump, month by month.</div></div></a>
+  <a class="lesson-card" href="lessons/12-arma.html"><img src="assets/art/lesson-12.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 12</div><div class="ttl">ARMA models</div><div class="dsc">Build a series with memory.</div></div></a>
+  <a class="lesson-card" href="lessons/13-simultaneous-equations.html"><img src="assets/art/lesson-13.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 13</div><div class="ttl">When causes go both ways</div><div class="dsc">Find a demand curve that nobody can see.</div></div></a>
+  <a class="lesson-card" href="lessons/14-var.html"><img src="assets/art/lesson-14.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 14</div><div class="ttl">Systems that move together</div><div class="dsc">Send a shock and follow it.</div></div></a>
+  <a class="lesson-card" href="lessons/15-unit-roots-and-cointegration.html"><img src="assets/art/lesson-15.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 15</div><div class="ttl">Walks, leashes and false friends</div><div class="dsc">Two strangers look related. Are they?</div></div></a>
+  <a class="lesson-card" href="lessons/16-garch.html"><img src="assets/art/lesson-16.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 16</div><div class="ttl">Calm days and wild days</div><div class="dsc">Measure how nervous the dollar is.</div></div></a>
+</div>
+```
+
+## What you will find
+
+- **Python and R.** The same model in both languages, and the tests run every example and compare the numbers with the text.
+- **Light pages.** The models are calculated beforehand, so the graphs open at once, also on a phone. Nothing to install.
+- **Simulations where the truth matters.** Real data never tells you the right answer. When a lesson needs it, I simulate, and I say so.
+- **Results that did not go as expected.** Tests that disagree, a famous relation that the data cannot confirm, a criterion that
+  picks a strange model. They are part of the work, so they are here.
+
+Made by [Miguel Arias](https://github.com/miguel-arias-sv). The cartoon is me.
