@@ -66,4 +66,4 @@ toc: false
 - **Resultados que no salieron como se esperaba.** Pruebas que no coinciden, una relación famosa que los datos no pueden confirmar, un criterio
   que escoge un modelo raro. Son parte del trabajo, así que están aquí.
 
-Hecho por [Miguel Arias](https://github.com/miguel-arias-sv). La caricatura soy yo.
+Hecho por [Miguel Arias Rodas](https://miguel-arias-sv.github.io/). La caricatura soy yo.

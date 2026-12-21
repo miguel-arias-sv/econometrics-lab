@@ -102,7 +102,7 @@ website:
             - { text: "Los datos", href: es/data.md }
             - { text: "Referencias", href: es/references.md }
   page-footer:
-    left: "Text CC BY 4.0 · code MIT · built with Quarto"
+    left: "Built by [**Miguel Arias Rodas**](https://miguel-arias-sv.github.io/) · Text CC BY 4.0 · code MIT · built with Quarto"
     right: "Adapted from Statistics Canada data"
 
 lang: en
@@ -110,12 +110,11 @@ image: https://miguel-arias-sv.github.io/econometrics-lab/figures/social-card.pn
 
 format:
   html:
-    theme:
-      light: [cosmo, styles/theme.scss, styles/rules.scss]
+    theme:  # dark first: dark is the default; the sun/moon button switches (assets/page-tools.html)
       dark: [darkly, styles/theme-dark.scss, styles/rules.scss]
-    respect-user-color-scheme: true
+      light: [cosmo, styles/theme.scss, styles/rules.scss]
     css: styles/lab.css
-    include-after-body: assets/language.html
+    include-after-body: assets/page-tools.html
     grid: { sidebar-width: 250px, body-width: 900px, margin-width: 220px }
     toc: true
     toc-depth: 2

@@ -1,0 +1,67 @@
+<script>
+// The bar at the top of every page: who made the lab (a link to the portfolio), the light/dark button and the language button.
+// Every English page has a Spanish twin under es/, with the same file name.
+(() => {
+  const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+  const root = new URL(offset, location.href);
+  let page = decodeURIComponent(location.pathname).slice(decodeURIComponent(root.pathname).length);
+  if (page === "" || page.endsWith("/")) page += "index.html";
+  const spanish = page.startsWith("es/");
+  const tr = (en, es) => (spanish ? es : en);
+  const target = new URL(spanish ? page.slice(3) : "es/" + page, root);
+  const icon = (body, fill) => `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" ${fill ? 'fill="currentColor" stroke="none"' : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"'}>${body}</svg>`;
+  const GLOBE = icon('<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5M12 2.5C9.4 5.1 8.1 8.3 8.1 12s1.3 6.9 3.9 9.5"/>');
+  const PERSON = icon('<circle cx="12" cy="8.2" r="3.8"/><path d="M4.5 20.5c1.2-3.9 4-5.8 7.5-5.8s6.3 1.9 7.5 5.8"/>');
+  const SUN = icon('<circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>');
+  const MOON = icon('<path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/>', true);
+
+  const bar = document.createElement("div");
+  bar.className = "page-tools";
+
+  const me = document.createElement("a");
+  me.className = "me-link";
+  me.href = "https://miguel-arias-sv.github.io/";
+  me.rel = "me";
+  me.title = tr("Who made this lab: my portfolio", "Quién hizo este laboratorio: mi portafolio");
+  me.innerHTML = PERSON + `<span>Miguel Arias Rodas</span><span class="me-role">${tr("Portfolio", "Portafolio")}</span>`;
+
+  // The button shows where it takes you: a sun on white when the page is dark, a moon on dark when the page is light.
+  const theme = document.createElement("button");
+  theme.type = "button";
+  theme.className = "theme-switch";
+  theme.addEventListener("click", () => window.quartoToggleColorScheme?.());
+  const paint = () => {
+    const dark = document.body.classList.contains("quarto-dark");
+    theme.innerHTML = dark ? SUN : MOON;
+    const say = dark ? tr("Switch to light mode", "Cambiar a modo claro") : tr("Switch to dark mode", "Cambiar a modo oscuro");
+    theme.title = say;
+    theme.setAttribute("aria-label", say);
+  };
+  paint();
+  new MutationObserver(paint).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+  const link = document.createElement("a");
+  link.className = "lang-switch";
+  link.href = target.href;
+  link.hreflang = link.lang = spanish ? "en" : "es";
+  link.title = spanish ? "Read this page in English" : "Leer esta página en español";
+  link.innerHTML = GLOBE + `<span>${spanish ? "English" : "Español"}</span>`;
+
+  const right = document.createElement("div");
+  right.className = "page-tools-right";
+  right.append(theme, link);
+  bar.append(me, right);
+  document.querySelector("main")?.prepend(bar);
+
+  const alternate = document.createElement("link");
+  Object.assign(alternate, { rel: "alternate", hreflang: link.hreflang, href: target.href });
+  document.head.append(alternate);
+
+  // The footer is shared by the whole site, so the Spanish words go in here. It comes after this script, so wait for it.
+  if (spanish) document.addEventListener("DOMContentLoaded", () => {
+    const left = document.querySelector(".nav-footer-left"), right = document.querySelector(".nav-footer-right");
+    if (left) left.innerHTML = left.innerHTML.replace("Built by", "Hecho por").replace("Text CC BY 4.0 · code MIT · built with Quarto", "Texto CC BY 4.0 · código MIT · hecho con Quarto");
+    if (right) right.innerHTML = right.innerHTML.replace("Adapted from Statistics Canada data", "Adaptado de datos de Statistics Canada");
+  });
+})();
+</script>

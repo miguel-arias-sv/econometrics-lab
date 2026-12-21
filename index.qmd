@@ -63,4 +63,4 @@ toc: false
 - **Results that did not go as expected.** Tests that disagree, a famous relation that the data cannot confirm, a criterion that
   picks a strange model. They are part of the work, so they are here.
 
-Made by [Miguel Arias](https://github.com/miguel-arias-sv). The cartoon is me.
+Made by [Miguel Arias Rodas](https://miguel-arias-sv.github.io/). The cartoon is me.
