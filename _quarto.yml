@@ -102,8 +102,8 @@ website:
             - { text: "Los datos", href: es/data.md }
             - { text: "Referencias", href: es/references.md }
   page-footer:
-    left: "Built by [**Miguel Arias Rodas**](https://miguel-arias-sv.github.io/) · Text CC BY 4.0 · code MIT · built with Quarto"
-    right: "Adapted from Statistics Canada data"
+    left: "Built by [**Miguel Arias Rodas**](https://miguel-arias-sv.github.io/)"  # pinned to the bottom of the screen (styles/lab.css)
+    right: "Text CC BY 4.0 · code MIT · data adapted from Statistics Canada · built with Quarto"
 
 lang: en
 image: https://miguel-arias-sv.github.io/econometrics-lab/figures/social-card.png

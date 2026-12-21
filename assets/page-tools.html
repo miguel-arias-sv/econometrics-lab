@@ -60,8 +60,8 @@
   // The footer is shared by the whole site, so the Spanish words go in here. It comes after this script, so wait for it.
   if (spanish) document.addEventListener("DOMContentLoaded", () => {
     const left = document.querySelector(".nav-footer-left"), right = document.querySelector(".nav-footer-right");
-    if (left) left.innerHTML = left.innerHTML.replace("Built by", "Hecho por").replace("Text CC BY 4.0 · code MIT · built with Quarto", "Texto CC BY 4.0 · código MIT · hecho con Quarto");
-    if (right) right.innerHTML = right.innerHTML.replace("Adapted from Statistics Canada data", "Adaptado de datos de Statistics Canada");
+    if (left) left.innerHTML = left.innerHTML.replace("Built by", "Hecho por");
+    if (right) right.innerHTML = right.innerHTML.replace("Text CC BY 4.0 · code MIT · data adapted from Statistics Canada · built with Quarto", "Texto CC BY 4.0 · código MIT · datos adaptados de Statistics Canada · hecho con Quarto");
   });
 })();
 </script>
