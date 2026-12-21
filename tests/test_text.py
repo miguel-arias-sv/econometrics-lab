@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LAB = json.loads((ROOT / "assets" / "data" / "lab.json").read_text(encoding="utf-8"))
 LESSONS = sorted((ROOT / "lessons").glob("*.md"))
 PAGES = [*LESSONS, *(ROOT / n for n in ("index.qmd", "connections.md", "data.md", "references.md", "README.md"))]
-L = {i: LAB[f"lesson{i}"] for i in range(1, 17)}
+L = {i: LAB[f"lesson{i}"] for i in range(1, 18)}
 
 size = {s["n"]: s for s in L[2]["samples"]}
 form = {f["key"]: f for f in L[3]["forms"]}
@@ -20,13 +20,15 @@ AME = {k: [100 * v for v in L[10]["ame"][k]] for k in ("logit", "probit")}
 LINE = [100 * L[10]["lpm"][k] for k in ("tenure", "degree", "public")]
 wage = {r["q"]: {k: 100 * (math.exp(r[k]["b"]) - 1) for k in ("union", "degree")} for r in L[11]["rows"]}
 mean = {k: 100 * (math.exp(L[11]["ols"][k]["b"]) - 1) for k in ("union", "degree")}
-unit, peg, walk, G = L[15]["unit"], L[15]["peg"], L[15]["walks"], L[16]
-order = {k: 100 * v["share_of_gasoline_from_crude"] for k, v in L[14]["orders"].items()}
+unit, peg, walk, G = L[16]["unit"], L[16]["peg"], L[16]["walks"], L[17]
+order = {k: 100 * v["share_of_gasoline_from_crude"] for k, v in L[15]["orders"].items()}
 miss = {k: [100 * x for x in v] for k, v in G["miss"].items()}
-market = L[13]["table"]
+market = L[14]["table"]
+A, RACE = L[13], L[13]["race"]
 
 # (page, the words around it with the numbers in [brackets], the values)
 QUOTED = [
+    (0, "$\\text{wage} = [37.82] + [0.51] \\times", L[1]["a"], L[1]["b"]), (0, "adds about [51] cents", 100 * L[1]["b"]), (0, "= [4.88] \\;\\approx", 100 * math.log(1.05)),
     (1, "**$[37.82]** per hour", L[1]["a"]), (1, "**$[0.51]** more per hour", L[1]["b"]), (1, "here [8.7] years and $[42.25]", L[1]["mean_tenure"], L[1]["mean_wage"]),
     (1, "$R^2$ is [0.027]", L[1]["r2"]), (1, "error is $[20.85]", math.sqrt(L[1]["sse"] / L[1]["n"])),
     (1, "it would be $[21.13]", math.sqrt(L[1]["sse"] / (1 - L[1]["r2"]) / L[1]["n"])), (1, "= [42.89]$ dollars", L[1]["a"] + 10 * L[1]["b"]),
@@ -59,15 +61,21 @@ QUOTED = [
     (11, "earns $[20] or less, and with a union that limit is $[25]", L[11]["raw"][0][0], L[11]["raw"][1][0]), (11, "than $[71.55] without a union, and more than $[64.10] with one", L[11]["raw"][0][4], L[11]["raw"][1][4]),
     (12, "one clear bar, [0.21]", L[12]["acf"][0]), (12, "$\\theta = [0.26]$", L[12]["ma"]["theta"]), (12, "($p = [0.38]$; before the model, [0.001])", L[12]["ma"]["lb"], L[12]["lb_raw"]), (12, "(a root of [1.00])", L[12]["root"]),
     (12, "correlation of about [0.25]", (21 ** 2 - 1) / (2 * (2 * 21 ** 2 + 1))),
-    (13, "**+[0.76]** | [-1.01]", market[0]["ols"], market[0]["iv"]), (13, "| [-0.03] | [-1.00] |", market[1]["ols"], market[1]["iv"]), (13, "| [-0.81] | [-1.00] |", market[2]["ols"], market[2]["iv"]),
-    (14, "correlation is [0.67]", L[14]["corr"]), (14, "BIC says [1] and AIC says [8]", L[14]["select"]["bic"], L[14]["select"]["aic"]), (14, "first**: [47]%", order["crude first"]), (14, "first**: [1]%", order["gasoline first"]),
-    (14, "gasoline | [0.13] |", L[14]["granger"]["crude to gasoline"]["p"]), (14, "crude oil | [0.0001] |", L[14]["granger"]["gasoline to crude"]["p"]),
-    (15, "relation **[83.5]%**", 100 * walk["200"]["levels"]), (15, "it gets worse: [87.8]%", 100 * walk["400"]["levels"]), (15, "reject ($p = [0.28]$)", unit["dollar level"]["p"]), (15, "rejected ($p = [0.014]$)", unit["gasoline level"]["p"]),
-    (15, "between [1.20] and [1.46] Canadian", peg["usd_min"], peg["usd_max"]), (15, "between [7.72] and [7.85] Hong Kong", peg["min"], peg["max"]), (15, "it sees it: $p = [0.03]$", peg["adf"]["p"]), (15, "does **not**: $p = [0.11]$", peg["eg_p"]),
-    (15, "about [99] days", peg["half_life"]), (15, "last statistic is [-2.86]", peg["adf"]["crit5"]),
-    (16, "$\\alpha = [0.04]$", G["fit"]["alpha"]), (16, "$\\beta = [0.95]$", G["fit"]["beta"]), (16, "\\beta = [0.99]$", G["persistence"]), (16, "**[66] days**", G["half_life"]), (16, "from [-1032.5] with a", G["constant"]), (16, "**[-932.8]**", G["fit"]["loglik"]),
-    (16, "volatility [three] times larger", G["sd_max"][1] / G["sd_min"][1]), (16, "All the days | [5.6]% | [5.7]%", miss["flat"][0], miss["garch"][0]), (16, "calmest fifth | [1.0]% | [4.8]%", miss["flat"][1], miss["garch"][1]),
-    (16, "wildest fifth | **[10.1]%** | [5.6]%", miss["flat"][2], miss["garch"][2]),
+    (13, "same $\\theta = [0.256]$, and a drift of [0.25]% per month", A["walk"]["theta"], A["walk"]["drift"]), (13, "November 2026 was [155.9] cents", A["last"]["price"]),
+    (13, "$\\phi = [0.94]$", A["home"]["phi"]), (13, "average of **[117.5] cents**", A["home"]["average"]),
+    *[(13, f"| [{A['fan'][k]['mid'][23]:.1f}] cents | [{A['fan'][k]['lo'][23]:.1f}] to [{A['fan'][k]['hi'][23]:.1f}] |", *(A["fan"][k][s][23] for s in ("mid", "lo", "hi"))) for k in ("d0", "d1")],
+    (13, "$b_0 = [0.37]$: very close to the [0.35] of Lesson 8", A["arimax"]["b"][0], GAS["b"][0]), (13, "from [0.25] without crude oil to $[-0.20]$", A["plain"]["theta"], A["arimax"]["theta"]),
+    (13, "I kept the last [48] months aside", len(RACE["months"])), (13, "(forecast 0) | [6.22] |", RACE["none"]["rmse"]), (13, "the memory of gasoline | [6.36] |", RACE["arima"]["rmse"]),
+    (13, "up to last month | [6.32] |", RACE["x_last"]["rmse"]), (13, "**the same month** | **[4.30]** |", RACE["x_now"]["rmse"]),
+    (14, "**+[0.76]** | [-1.01]", market[0]["ols"], market[0]["iv"]), (14, "| [-0.03] | [-1.00] |", market[1]["ols"], market[1]["iv"]), (14, "| [-0.81] | [-1.00] |", market[2]["ols"], market[2]["iv"]),
+    (15, "correlation is [0.67]", L[15]["corr"]), (15, "BIC says [1] and AIC says [8]", L[15]["select"]["bic"], L[15]["select"]["aic"]), (15, "first**: [47]%", order["crude first"]), (15, "first**: [1]%", order["gasoline first"]),
+    (15, "gasoline | [0.13] |", L[15]["granger"]["crude to gasoline"]["p"]), (15, "crude oil | [0.0001] |", L[15]["granger"]["gasoline to crude"]["p"]),
+    (16, "relation **[83.5]%**", 100 * walk["200"]["levels"]), (16, "it gets worse: [87.8]%", 100 * walk["400"]["levels"]), (16, "reject ($p = [0.28]$)", unit["dollar level"]["p"]), (16, "rejected ($p = [0.014]$)", unit["gasoline level"]["p"]),
+    (16, "between [1.20] and [1.46] Canadian", peg["usd_min"], peg["usd_max"]), (16, "between [7.72] and [7.85] Hong Kong", peg["min"], peg["max"]), (16, "it sees it: $p = [0.03]$", peg["adf"]["p"]), (16, "does **not**: $p = [0.11]$", peg["eg_p"]),
+    (16, "about [99] days", peg["half_life"]), (16, "last statistic is [-2.86]", peg["adf"]["crit5"]),
+    (17, "$\\alpha = [0.04]$", G["fit"]["alpha"]), (17, "$\\beta = [0.95]$", G["fit"]["beta"]), (17, "\\beta = [0.99]$", G["persistence"]), (17, "**[66] days**", G["half_life"]), (17, "from [-1032.5] with a", G["constant"]), (17, "**[-932.8]**", G["fit"]["loglik"]),
+    (17, "volatility [three] times larger", G["sd_max"][1] / G["sd_min"][1]), (17, "All the days | [5.6]% | [5.7]%", miss["flat"][0], miss["garch"][0]), (17, "calmest fifth | [1.0]% | [4.8]%", miss["flat"][1], miss["garch"][1]),
+    (17, "wildest fifth | **[10.1]%** | [5.6]%", miss["flat"][2], miss["garch"][2]),
     ("README.md", "with [6.9]% more wage on average, but with [17.7]% more", mean["union"], wage[.1]["union"]), ("README.md", "[12.2]% *less*", -wage[.95]["union"]),
     ("README.md", "with [17] cents more per hour, and with [2] cents", 100 * M["0"]["coef"]["age"]["b"], 100 * M["1"]["coef"]["age"]["b"]), ("README.md", "is [47]% or [1]%", order["crude first"], order["gasoline first"]),
     ("index.qmd", "fails [20]% of the time", 100 * FAN["usual"]),
@@ -76,7 +84,7 @@ WORDS = {"three": 3, "four": 4}
 
 
 def flat(page):
-    path = ROOT / page if isinstance(page, str) else LESSONS[page - 1]
+    path = ROOT / page if isinstance(page, str) else LESSONS[page]
     return " ".join(path.read_text(encoding="utf-8").replace("−", "-").split())
 
 
@@ -102,6 +110,10 @@ def test_claims_in_words():
     best = min(L[12]["grid"], key=lambda m: m["aic"]), min(L[12]["grid"], key=lambda m: m["bic"])
     assert len(L[12]["grid"]) == 16 and all((m["p"], m["q"]) == (1, 2) for m in best)
     assert G["sd_max"][0] == "2020-03-27"
+    assert A["plain"]["theta"] > 0 > A["arimax"]["theta"]  # "changes sign"
+    assert RACE["arima"]["rmse"] > RACE["none"]["rmse"] and RACE["x_now"]["rmse"] < .8 * RACE["none"]["rmse"]  # memory does not beat "no change"
+    width = {k: A["fan"][k]["hi"][23] - A["fan"][k]["lo"][23] for k in ("d0", "d1")}
+    assert width["d1"] > 2 * width["d0"] and A["race"]["months"][0] == "2022-12"
     for name in ("dollar", "gasoline"):  # KPSS: levels rejected, changes not
         assert unit[f"{name} level"]["kpss_p"] < .05 < unit[f"{name} change"]["kpss_p"] and unit[f"{name} change"]["p"] < .05
 
@@ -120,9 +132,9 @@ def test_local_links_exist(page):
 
 def test_lessons_load_the_graphs():
     names = {"line", "intervals", "forms", "controls", "degree", "dummies", "fan", "passthrough", "likelihood", "probability", "ordered",
-             "quantiles", "arma", "market", "impulse", "walks", "leash", "garch"}
+             "quantiles", "arma", "forecast", "race", "market", "impulse", "walks", "leash", "garch", "bottom"}
     used = re.findall(r'data-lab="(\w+)"', "".join(p.read_text(encoding="utf-8") for p in LESSONS))
-    assert set(used) == names and len(used) == 18 and len(LESSONS) == 16
+    assert set(used) == names and len(used) == 21 and len(LESSONS) == 18 and LESSONS[0].stem == "00-start"
     assert all("../assets/lab.js" in p.read_text(encoding="utf-8") for p in LESSONS)
 
 

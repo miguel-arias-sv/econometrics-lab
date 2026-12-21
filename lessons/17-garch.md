@@ -1,15 +1,15 @@
 ---
-pagetitle: "Lesson 16 · Calm days and wild days"
+pagetitle: "Lesson 17 · ARCH and GARCH: calm days and wild days"
 ---
 
-# Lesson 16 · Calm days and wild days
+# Lesson 17 · ARCH and GARCH: calm days and wild days
 
 ::: {.lesson-meta}
 Reading: Brooks, chapter 9; Engle (1982); Bollerslev (1986) · Live graph: fit the volatility
 :::
 
 ::: {.art}
-![](../assets/art/lesson-16.svg){fig-alt="Miguel's cartoon with a winter hat next to a line with two groups of big jumps"}
+![](../assets/art/lesson-17.svg){fig-alt="Miguel's cartoon with a winter hat next to a line with two groups of big jumps"}
 :::
 
 **In one sentence.** We may not know if the dollar goes up or down tomorrow, but we can know how *nervous* tomorrow will be.
@@ -20,7 +20,7 @@ Each dot is the change of the US dollar in Canada in one day, since 2017. With b
 memory.
 
 ::: {.lab data-lab="garch"}
-![Daily change of the US dollar with the range of a GARCH model and a constant range](../figures/16-garch.png)
+![Daily change of the US dollar with the range of a GARCH model and a constant range](../figures/17-garch.png)
 :::
 
 ## How it works

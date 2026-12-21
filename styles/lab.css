@@ -31,7 +31,7 @@ body.quarto-dark { --one: #5a9ff0; --two: #e0695c; --lab-surface: #1d1817; --lab
 .lab-tiles { display: flex; gap: .6rem; }
 .lab-tile { flex: 1; min-width: 0; padding: .5rem .6rem; background: var(--lab-panel); border: 1px solid var(--lab-line); border-radius: .7rem; }
 .lab-tile .k { display: block; font-size: .76rem; color: var(--lab-muted); line-height: 1.25; }
-.lab-tile .v { font-size: 1.15rem; font-weight: 700; color: var(--lab-ink); font-variant-numeric: tabular-nums; }
+.lab-tile .v { font-size: 1.15rem; font-weight: 700; white-space: nowrap; color: var(--lab-ink); font-variant-numeric: tabular-nums; }
 .lab-note { font-size: .84rem; color: var(--lab-muted); margin: 0; }
 .lab-h { font-size: .95rem; margin: .5rem 0 .3rem; color: var(--lab-ink); }
 
@@ -68,3 +68,10 @@ details.solution { border: 1px solid var(--lab-line); background: var(--lab-pane
 .two-codes pre { font-size: .84rem; }
 /* Long equations scroll inside their own line on a phone, not the whole page. */
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
+
+/* The language button: top right of every page, a clear word and a globe, also on phones. */
+.lang-bar { display: flex; justify-content: flex-end; margin: .2rem 0 -.4rem; }
+.lang-switch { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .85rem; border: 1px solid var(--lab-accent); border-radius: 2rem;
+  color: var(--lab-accent); font-weight: 600; font-size: .9rem; text-decoration: none; background: var(--lab-surface); }
+.lang-switch:hover { background: var(--lab-accent); color: var(--lab-surface); }
+.lang-switch:focus-visible { outline: 3px solid var(--one); outline-offset: 2px; }

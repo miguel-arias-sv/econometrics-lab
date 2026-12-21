@@ -182,7 +182,7 @@ def arma(lab):
 
 
 def market(lab):
-    L, (fig, axes) = lab["lesson13"], panels(2, sharey=True)
+    L, (fig, axes) = lab["lesson14"], panels(2, sharey=True)
     for ax, (u, s), name in zip(axes, ((12, 4), (4, 12)), ("Demand moves most", "Costs move most")):
         p, q, z = simulate.market(u, s, np.array(L["shocks"]))
         ols, iv = simulate.iv(p, q, z)
@@ -197,7 +197,7 @@ def market(lab):
 
 
 def impulse(lab):
-    L, (fig, axes) = lab["lesson14"], panels(2, sharey=True)
+    L, (fig, axes) = lab["lesson15"], panels(2, sharey=True)
     for ax, order in zip(axes, L["orders"]):
         r = L["orders"][order]["crude->gasoline"]
         m, s = np.array(r["irf"]), 1.96 * np.array(r["se"])
@@ -220,7 +220,7 @@ def walks(lab):
 
 
 def leash(lab):
-    L, (fig, ax) = lab["lesson15"], panels()
+    L, (fig, ax) = lab["lesson16"], panels()
     s = [float(k) for k in L["seen"]]
     for n, color, marker in (("100", MUTED, "s"), ("250", ONE, "o"), ("1000", TWO, "D")):
         ax.plot([100 * x for x in s], [100 * v[n] for v in L["seen"].values()], color=color, marker=marker, lw=2.2, label=f"{int(n):,} days of data")
@@ -230,7 +230,7 @@ def leash(lab):
 
 
 def peg(lab):
-    S, (fig, axes) = lab["lesson15"]["series"], panels(2, size=(0, 3.3))
+    S, (fig, axes) = lab["lesson16"]["series"], panels(2, size=(0, 3.3))
     for ax, k, name in zip(axes, ("usd", "rate"), ("Canadian dollars for one US dollar", "Hong Kong dollars for one US dollar")):
         y = np.array(S[k])
         ax.plot(y, color=ONE if k == "usd" else TWO, lw=1.6)
@@ -241,7 +241,7 @@ def peg(lab):
 
 
 def volatility(lab):
-    L, (fig, ax) = lab["lesson16"], panels(size=(7.4, 3.8))
+    L, (fig, ax) = lab["lesson17"], panels(size=(7.4, 3.8))
     e = np.array(L["returns"]) / 1000
     h = garch.variance(e, *(L["fit"][k] for k in ("omega", "alpha", "beta")))
     ax.plot(e, ".", color=MUTED, ms=2.6, alpha=.6)
@@ -253,6 +253,49 @@ def volatility(lab):
     return fig
 
 
-FIGURES = {"1-line": line, "2-intervals": intervals, "3-forms": forms, "4-controls": controls, "5-degree": degree, "6-dummies": dummies, "7-fan": fan,
+def bottom(lab):
+    s, (fig, ax) = lab["lesson1"]["sums"], panels()
+    sxx, sxy, syy = (s["xx"] - s["x"] ** 2 / s["n"], s["xy"] - s["x"] * s["y"] / s["n"], s["yy"] - s["y"] ** 2 / s["n"])
+    b = np.linspace(-.5, 1.5, 200)
+    error = lambda v: np.sqrt((syy - 2 * v * sxy + v * v * sxx) / s["n"])  # noqa: E731
+    best = sxy / sxx
+    ax.plot(b, error(b), color=INK, lw=2.5, label="typical error of the line")
+    ax.plot([best - .35, best + .35], [error(best)] * 2, color=TWO, lw=2, label="slope zero: the bottom")
+    ax.scatter([best], [error(best)], s=60, color="white", edgecolors=TWO, linewidths=2.5, zorder=3)
+    ax.set(xlabel="Slope of the line: dollars more per year of tenure", ylabel="Typical error ($)", ylim=(20.7, 22.1))
+    ax.legend(loc="upper center")
+    return fig
+
+
+def forecast(lab):
+    L, (fig, axes) = lab["lesson13"], panels(2, sharey=True)
+    last = len(L["history"]) - 1
+    for ax, k, name in zip(axes, ("d0", "d1"), ("d = 0: the price has a home", "d = 1: the price wanders")):
+        f, steps = L["fan"][k], np.arange(last, last + 25)
+        ax.fill_between(steps, [L["last"]["price"], *f["lo"]], [L["last"]["price"], *f["hi"]], color=ONE, alpha=.18)
+        ax.plot(L["history"], color=INK, lw=2)
+        ax.plot(steps, [L["last"]["price"], *f["mid"]], color=TWO, lw=2.2)
+        if k == "d0":
+            ax.axhline(L["home"]["average"], color=MUTED, ls="--", lw=1.2)
+        ticks = [*L["years"], [2027, last + 2], [2028, last + 14]]
+        ax.set(title=name, xticks=[i for _, i in ticks][::2], xticklabels=[y for y, _ in ticks][::2], ylim=(60, 340))
+        ax.title.set_fontsize(10)
+    axes[0].set_ylabel("Gasoline in Toronto (cents per litre)")
+    return fig
+
+
+def race(lab):
+    L, (fig, ax) = lab["lesson13"]["race"], panels(size=(7.4, 3.8))
+    ax.plot(L["actual"], "o", color=ONE, ms=4, label="what happened")
+    ax.plot(L["arima"]["forecast"], color=MUTED, lw=1.8, label=f"ARIMA (typical error {L['arima']['rmse']:.2f})")
+    ax.plot(L["x_now"]["forecast"], color=TWO, lw=2, label=f"ARIMAX with crude of the same month ({L['x_now']['rmse']:.2f})")
+    ax.axhline(0, color=MUTED, lw=1)
+    ticks = [(i, m[:4]) for i, m in enumerate(L["months"]) if m.endswith("-01")]
+    ax.set(ylabel="Change in one month (%)", xticks=[i for i, _ in ticks], xticklabels=[y for _, y in ticks], ylim=(-16, 24))
+    ax.legend(loc="upper left", fontsize=8.5)
+    return fig
+
+
+FIGURES = {"0-bottom": bottom, "1-line": line, "2-intervals": intervals, "3-forms": forms, "4-controls": controls, "5-degree": degree, "6-dummies": dummies, "7-fan": fan,
            "8-passthrough": passthrough, "9-likelihood": likelihood, "10-probability": probability, "10-ordered": ordered, "11-quantiles": quantiles,
-           "12-arma": arma, "13-market": market, "14-impulse": impulse, "15-walks": walks, "15-leash": leash, "15-peg": peg, "16-garch": volatility}
+           "12-arma": arma, "13-forecast": forecast, "13-race": race, "14-market": market, "15-impulse": impulse, "16-walks": walks, "16-leash": leash, "16-peg": peg, "17-garch": volatility}

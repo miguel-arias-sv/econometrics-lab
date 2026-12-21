@@ -66,24 +66,31 @@ if (requireNamespace("quantreg", quietly = TRUE))
 m12 <- arima(y, order = c(0, 0, 1), method = "ML")
 keep("12 theta", coef(m12)["ma1"])
 
-# 13: two-stage least squares by hand, on the simulated market saved in lab.json is checked in Python
+# 13: ARIMA(0,1,1) of the log price with a drift, and the ARIMAX with crude oil now and two months back
+price <- 100 * log(gas$toronto)
+keep("13 walk theta", coef(arima(price, order = c(0, 1, 1), xreg = seq_along(price), method = "ML"))["ma1"])
+crude <- cbind(now = x[3:n], one = x[2:(n - 1)], two = x[1:(n - 2)])
+m13 <- arima(y[3:n], order = c(0, 0, 1), xreg = crude, method = "ML")
+keep("13 arimax crude", coef(m13)["now"]); keep("13 arimax theta", coef(m13)["ma1"])
 
-# 14: VAR(1), one equation at a time
+# 14: two-stage least squares by hand, on the simulated market saved in lab.json is checked in Python
+
+# 15: VAR(1), one equation at a time
 later <- 2:n
-keep("14 crude to gasoline F", anova(lm(y[later] ~ y[later - 1]), lm(y[later] ~ y[later - 1] + x[later - 1]))$F[2])
-keep("14 gasoline to crude F", anova(lm(x[later] ~ x[later - 1]), lm(x[later] ~ x[later - 1] + y[later - 1]))$F[2])
+keep("15 crude to gasoline F", anova(lm(y[later] ~ y[later - 1]), lm(y[later] ~ y[later - 1] + x[later - 1]))$F[2])
+keep("15 gasoline to crude F", anova(lm(x[later] ~ x[later - 1]), lm(x[later] ~ x[later - 1] + y[later - 1]))$F[2])
 
-# 15: Dickey-Fuller statistic of the dollar (two extra lags, the ones BIC picks in Python) and of the peg (none)
+# 16: Dickey-Fuller statistic of the dollar (two extra lags, the ones BIC picks in Python) and of the peg (none)
 df_stat <- function(v, lags = 0) {
   z <- embed(diff(v), lags + 1)
   before <- v[(lags + 1):(length(v) - 1)]
   m <- if (lags) lm(z[, 1] ~ before + z[, -1]) else lm(z[, 1] ~ before)
   summary(m)$coefficients["before", 3]
 }
-keep("15 dollar", df_stat(log(fx$cad_per_usd), 2))
-keep("15 peg", df_stat(log(fx$cad_per_usd) - log(fx$cad_per_hkd)))
+keep("16 dollar", df_stat(log(fx$cad_per_usd), 2))
+keep("16 peg", df_stat(log(fx$cad_per_usd) - log(fx$cad_per_hkd)))
 
-# 16: GARCH(1,1) by maximum likelihood, with optim
+# 17: GARCH(1,1) by maximum likelihood, with optim
 r <- 100 * diff(log(fx$cad_per_usd))
 minus_loglik <- function(q) {
   if (q[2] <= 0 || q[3] < 0 || q[4] < 0 || q[3] + q[4] >= 1) return(1e10)
@@ -91,8 +98,8 @@ minus_loglik <- function(q) {
   h <- c(mean(e2), filter(q[2] + q[3] * e2[-length(e2)], q[4], "recursive", init = mean(e2)))
   0.5 * sum(log(2 * pi * h) + e2 / h)
 }
-m16 <- optim(c(0, 0.002, 0.05, 0.93), minus_loglik, control = list(maxit = 5000, reltol = 1e-14, parscale = c(0.01, 0.001, 0.01, 0.01)))
-keep("16 alpha", m16$par[3]); keep("16 beta", m16$par[4]); keep("16 loglik", -m16$value)
+m17 <- optim(c(0, 0.002, 0.05, 0.93), minus_loglik, control = list(maxit = 5000, reltol = 1e-14, parscale = c(0.01, 0.001, 0.01, 0.01)))
+keep("17 alpha", m17$par[3]); keep("17 beta", m17$par[4]); keep("17 loglik", -m17$value)
 
 write.csv(data.frame(name = names(out), value = signif(unlist(out), 8)), "r/results.csv", row.names = FALSE, eol = "\n")
 cat(length(out), "results from R", as.character(getRversion()), "\n")

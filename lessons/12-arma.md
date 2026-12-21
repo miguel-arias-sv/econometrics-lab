@@ -44,10 +44,12 @@ Where does this memory come from? Maybe from nowhere! Our data is the **average 
 a daily price is a pure random walk, the changes of its monthly average have a correlation of about 0.25. The memory may be
 made by the averaging, and not by the market.
 
+Lesson 13 gives this model its full name, ARIMA, and asks whether its memory helps to forecast.
+
 ::: {.callout-warning title="The winner that I did not choose"}
 I tried 16 models. AIC and BIC both prefer a bigger one, the ARMA(1,2). But its MA part sits exactly on the border of what is allowed
 (a root of 1.00). That is a typical sign that we took one difference too many: the *level* of the price may already be
-stable. Keep this clue for Lesson 15. A criterion can choose a strange model, so always look inside.
+stable. Keep this clue for Lesson 16. A criterion can choose a strange model, so always look inside.
 :::
 
 ## In code

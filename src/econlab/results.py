@@ -254,7 +254,40 @@ def lesson12():
             "noise": rng.standard_normal(260).round(2).tolist(), "last": float(y.iloc[-1])}
 
 
+RACE = 48  # months at the end kept aside to compare forecasts
+
+
 def lesson13():
+    lp = 100 * np.log(prices())
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        walk = ARIMA(lp["toronto"].values, order=(0, 1, 1), trend="t").fit()      # d = 1: the changes have the memory
+        home = ARIMA(lp["toronto"].values, order=(1, 0, 1), trend="c").fit()      # d = 0: the level comes back to its average
+        fan = {}
+        for name, m in (("d1", walk), ("d0", home)):
+            f = m.get_forecast(24)
+            lo, hi = f.conf_int(alpha=.05).T
+            fan[name] = {"mid": np.exp(f.predicted_mean / 100).tolist(), "lo": np.exp(lo / 100).tolist(), "hi": np.exp(hi / 100).tolist()}
+        c = changes()
+        d = pd.concat([c["toronto"], *(c["crude"].shift(k).rename(f"crude{k}") for k in range(3))], axis=1).dropna()
+        y, now, last = d["toronto"].values, d[["crude0", "crude1", "crude2"]].values, d[["crude1", "crude2"]].values
+        plain, x = ARIMA(y, order=(0, 0, 1)).fit(), ARIMA(y, exog=now, order=(0, 0, 1)).fit()
+        cut, race = len(y) - RACE, {"none": np.zeros(RACE)}
+        for name, exog in (("arima", None), ("x_last", last), ("x_now", now)):
+            train = ARIMA(y[:cut], exog=None if exog is None else exog[:cut], order=(0, 0, 1)).fit()
+            race[name] = ARIMA(y, exog=exog, order=(0, 0, 1)).filter(train.params).fittedvalues[cut:]  # one month ahead, with the past only
+    level = prices()["toronto"]
+    return {"n": len(y), "walk": {"drift": walk.params[0], "theta": walk.params[1], "s2": walk.params[2]},
+            "home": {"phi": home.params[1], "theta": home.params[2], "average": float(np.exp(home.params[0] / 100))},
+            "last": {"month": str(level.index[-1]), "price": float(level.iloc[-1])}, "fan": fan,
+            "history": level.iloc[-60:].round(1).tolist(), "years": [[int(p.year), i] for i, p in enumerate(level.index[-60:]) if p.month == 1],
+            "plain": {"theta": plain.params[1], "aic": plain.aic},
+            "arimax": {"b": x.params[1:4].tolist(), "se": x.bse[1:4].tolist(), "theta": x.params[4], "theta_se": x.bse[4], "aic": x.aic},
+            "race": {"months": [str(p) for p in d.index[cut:]], "actual": y[cut:].round(2).tolist(),
+                     **{k: {"forecast": np.round(v, 2).tolist(), "rmse": float(np.sqrt(np.mean((y[cut:] - v) ** 2)))} for k, v in race.items()}}}
+
+
+def lesson14():
     rng = np.random.default_rng(13)
     shocks = rng.standard_normal((3, 200)).round(3)
     table = []
@@ -268,7 +301,7 @@ def lesson13():
     return {"truth": -1.0, "shocks": shocks.tolist(), "table": table, "example": {"ols": float(b), "iv": float(g), "first_F": float(first.fvalue)}}
 
 
-def lesson14():
+def lesson15():
     d = changes()[["crude", "toronto"]]
     d = pd.DataFrame(d.values, columns=d.columns)
     pick = VAR(d).select_order(8)
@@ -307,7 +340,7 @@ def unit_root(s):
     return {"stat": r[0], "p": r[1], "lags": int(r[2]), "crit5": r[4]["5%"], "kpss": float(k[0]), "kpss_p": float(k[1])}
 
 
-def lesson15():
+def lesson16():
     d, g = np.log(dollars()), np.log(prices())
     series = {"dollar": d["cad_per_usd"], "hong kong": d["cad_per_hkd"], "gasoline": g["toronto"]}
     unit = {f"{k} {name}": unit_root(s) for k, v in series.items() for name, s in (("level", v), ("change", v.diff().dropna()))}
@@ -329,7 +362,7 @@ def lesson15():
             "series": {"usd": week["cad_per_usd"].round(4).tolist(), "rate": rate.iloc[::10].round(4).tolist(), "years": [[int(y), int(np.argmax(week.index.year == y))] for y in sorted(set(week.index.year))]}}
 
 
-def lesson16():
+def lesson17():
     y = returns()
     g, a = garch.fit(y), garch.fit(y, arch_only=True)
     e = y.values - g["mean"]
@@ -348,4 +381,4 @@ def lesson16():
             "dates": [y.index[0].strftime("%Y-%m-%d"), y.index[-1].strftime("%Y-%m-%d")], "years": [[int(k), int(np.argmax(y.index.year == k))] for k in sorted(set(y.index.year))], "returns": (1000 * e).round().astype(int).tolist()}
 
 
-LESSONS = [lesson1, lesson2, lesson3, lesson4, lesson5, lesson6, lesson7, lesson8, lesson9, lesson10, lesson11, lesson12, lesson13, lesson14, lesson15, lesson16]
+LESSONS = [lesson1, lesson2, lesson3, lesson4, lesson5, lesson6, lesson7, lesson8, lesson9, lesson10, lesson11, lesson12, lesson13, lesson14, lesson15, lesson16, lesson17]

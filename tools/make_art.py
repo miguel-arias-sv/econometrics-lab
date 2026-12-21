@@ -154,6 +154,13 @@ def show(n, title, art, bg, flip=False, toque=False):
 
 def lessons():
     r, ax = Random(8), axes(X, Y, BW, BH)
+    bowl = curve(lambda x: 236 - 120 * ((x - 600) / 92) ** 2, 512, 688)  # SVG y grows downward: this is a bowl
+    matrix = (line([(404, 96), (396, 96), (396, 196), (404, 196)], INK, 4) + line([(478, 96), (486, 96), (486, 196), (478, 196)], INK, 4)
+              + "".join(text(x, y, s, 28, INK, 700) for x, y, s in ((424, 136, "1"), (460, 136, "2"), (424, 180, "3"), (460, 180, "4"))))
+    ruler = bar(400, 262, 300, 34, "#f2c14e", 4) + "".join(line([(412 + 14 * i, 262), (412 + 14 * i, 262 + (16 if i % 5 == 0 else 9))], INK, 2.5) for i in range(21))
+    show(0, "A toolbox of math: a sigma sign, a small matrix, a ruler and a curve with its lowest point", BOARD + matrix + text(440, 248, "Σ", 46, RED, 800)
+         + line(bowl, INK, 5) + line([(552, 236), (648, 236)], TWO, 4) + dot(600, 236, 11, PAPER, RED, 5) + ruler, SKY)
+
     cloud = [(X + 18 + 262 * u, 290 - 150 * u + r.gauss(0, 34)) for u in [i / 24 for i in range(25)]]
     show(1, "A line through a cloud of wages", BOARD + ax + "".join(dot(x, min(316, max(92, y)), 7, ONE, o=.8) for x, y in cloud) + line([(408, 296), (694, 136)], INK, 6) + coin(436, 112, 22), SKY)
 
@@ -194,27 +201,33 @@ def lessons():
     acf = "".join(bar(424 + 34 * i, 206 - max(v, 0), 20, abs(v), ONE, 3) for i, v in enumerate((112, 72, 46, 30, 19, 12, 8, 5)))
     show(12, "Memory that fades", BOARD + line([(402, 206), (698, 206)], INK, 4) + acf + line(walk(Random(6), 404, 696, 278, 11, 50, .35), TWO, 4), CREAM, flip=True)
 
-    show(13, "Supply and demand cross", BOARD + ax + line([(420, 104), (684, 300)], ONE, 8) + line([(420, 300), (684, 104)], TWO, 8) + line([(470, 104), (698, 272)], ONE, 5, "2 13", o=.8) + dot(552, 202, 14, PAPER, INK, 5) + text(612, 308, "demand", 18, ONE) + text(652, 96, "supply", 18, TWO), SKY)
+    past = walk(Random(13), 404, 560, 214, 9, 22, .1)
+    y0 = past[-1][1]
+    future = f'<path d="M560 {y0:.0f}L698 {y0 - 96:.0f}V{y0 + 96:.0f}Z" fill="#bfd8f5" opacity=".85"/>'
+    show(13, "A price line that opens into a fan of possible futures", BOARD + ax + future + line(past, INK, 5) + line([(560, y0), (698, y0 - 12)], TWO, 5, "2 11")
+         + dot(560, y0, 10, PAPER, RED, 4) + pump(460, 158, .4), ROSE)
+
+    show(14, "Supply and demand cross", BOARD + ax + line([(420, 104), (684, 300)], ONE, 8) + line([(420, 300), (684, 104)], TWO, 8) + line([(470, 104), (698, 272)], ONE, 5, "2 13", o=.8) + dot(552, 202, 14, PAPER, INK, 5) + text(612, 308, "demand", 18, ONE) + text(652, 96, "supply", 18, TWO), SKY)
 
     rings = "".join(dot(462, 204, q, "none", ONE, 5, o) for q, o in ((26, 1), (52, .7), (80, .42), (110, .22)))
-    show(14, "A shock makes waves that reach the pump", card(372, 52, 372, 300) + rings + f'<path d="M462 168c18 26 26 38 26 50a26 26 0 0 1 -52 0c0 -12 8 -24 26 -50z" fill="{INK}"/>' + pump(636, 318, .82), ROSE, flip=True)
+    show(15, "A shock makes waves that reach the pump", card(372, 52, 372, 300) + rings + f'<path d="M462 168c18 26 26 38 26 50a26 26 0 0 1 -52 0c0 -12 8 -24 26 -50z" fill="{INK}"/>' + pump(636, 318, .82), ROSE, flip=True)
 
     w1 = walk(Random(15), 398, 690, 150, 15, 34, .03)
     w2 = [(x, y + 84 + 14 * sin(i / 2.4)) for i, (x, y) in enumerate(w1)]
-    show(15, "Two walks joined by a leash", BOARD + line(w1, ONE, 6) + line(w2, TWO, 6) + line([w1[-1], (w1[-1][0] + 16, (w1[-1][1] + w2[-1][1]) / 2), w2[-1]], INK, 4) + dot(*w1[-1], 12, ONE, INK, 3) + dot(*w2[-1], 12, TWO, INK, 3), CREAM)
+    show(16, "Two walks joined by a leash", BOARD + line(w1, ONE, 6) + line(w2, TWO, 6) + line([w1[-1], (w1[-1][0] + 16, (w1[-1][1] + w2[-1][1]) / 2), w2[-1]], INK, 4) + dot(*w1[-1], 12, ONE, INK, 3) + dot(*w2[-1], 12, TWO, INK, 3), CREAM)
 
     q, pts = Random(3), []
     for i in range(75):
         size = 10 + 62 * exp(-((i - 24) / 6) ** 2) + 40 * exp(-((i - 56) / 5) ** 2)
         pts.append((400 + 4 * i, 202 + q.gauss(0, 1) * size * .72))
     pts = [(x, min(334, max(70, y))) for x, y in pts]
-    show(16, "Calm days and wild days come in groups", BOARD + line([(398, 202), (700, 202)], GREY, 3, "2 9") + line(pts, TWO, 4), SKY, flip=True, toque=True)
+    show(17, "Calm days and wild days come in groups", BOARD + line([(398, 202), (700, 202)], GREY, 3, "2 9") + line(pts, TWO, 4), SKY, flip=True, toque=True)
 
 
 def connect():
     names = ("yes or no", "not average", "prices reply", "wandering", "nervous")
     scene("connections", "One model in the middle and five roads that leave it", card(372, 52, 350, 300), "".join(
-        line([(547, 202), (547 + 108 * cos(a), 202 + 98 * sin(a))], GREY, 4) + dot(547 + 108 * cos(a), 202 + 98 * sin(a), 27, (ONE, TWO, GREEN, RUST, DEEP)[k], INK, 3) + text(round(547 + 108 * cos(a)), round(202 + 98 * sin(a) + 9), str((10, 11, 13, 15, 16)[k]), 25, PAPER, 800)
+        line([(547, 202), (547 + 108 * cos(a), 202 + 98 * sin(a))], GREY, 4) + dot(547 + 108 * cos(a), 202 + 98 * sin(a), 27, (ONE, TWO, GREEN, RUST, DEEP)[k], INK, 3) + text(round(547 + 108 * cos(a)), round(202 + 98 * sin(a) + 9), str((10, 11, 14, 16, 17)[k]), 25, PAPER, 800)
         for k, a in enumerate(-pi / 2 + 2 * pi * k / len(names) for k in range(len(names)))), dot(547, 202, 40, PAPER, RED, 6), text(547, 211, "y = Xb", 21, INK, 800), face(), bg=CREAM)
 
 
@@ -235,7 +248,7 @@ def social():
           card(540, 100, 612, 400), face(96, 20, .37), pump(1068, 590, .8),
           text(580, 190, "Econometrics", 64, RED, 800, "start"), text(580, 256, "you can move", 46, INK, 700, "start"),
           text(580, 334, "What explains a wage in Ontario?", 27, "#625856", 500, "start"), text(580, 374, "What moves the price at the pump?", 27, "#625856", 500, "start"),
-          text(580, 446, "16 lessons · open data from Canada", 24, RUST, 700, "start"), w=w, h=h)
+          text(580, 446, "18 lessons · open data from Canada", 24, RUST, 700, "start"), w=w, h=h)
 
 
 if __name__ == "__main__":

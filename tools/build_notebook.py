@@ -22,7 +22,7 @@ CELLS = [
     ("md", f"""# Econometrics you can move
 
 The notebook of [econometrics-lab]({SITE}). Run the setup cell, then any section. Move the sliders, or change the numbers in the code and run the
-cell again.
+cell again. New to Colab or to the math? Read [Lesson 0]({SITE}/lessons/00-start.html) first.
 
 **The data is Canadian open data**: wages in Ontario, gasoline in Toronto and the price of the dollar. Adapted from Statistics Canada
 ([products, changes and limits]({SITE}/data.html)). This does not constitute an endorsement by Statistics Canada of this product."""),
@@ -128,14 +128,30 @@ def memory(ar, ma):
         y[t] = ar * y[t - 1] + ma * e[t - 1] + e[t]
     fig, (left, right) = plt.subplots(1, 2, figsize=(9, 3))
     plot_acf(y, left, lags=12, zero=False); plot_pacf(y, right, lags=12, zero=False); plt.show()"""),
-    head(13, "Find the demand curve", "13-simultaneous-equations", "The true slope is -1."),
+    head(13, "Two futures for the pump", "13-arima-arimax", "ARIMA with d = 0 or d = 1."),
+    ("code", """from statsmodels.tsa.arima.model import ARIMA
+from econlab import prices
+
+price = 100 * np.log(prices()["toronto"].values)
+
+@interact(d=[("d = 0: the price has a home", 0), ("d = 1: the price wanders", 1)], months=IntSlider(value=24, min=1, max=36, continuous_update=False))
+def two_futures(d, months):
+    m = ARIMA(price, order=(1, 0, 1) if d == 0 else (0, 1, 1), trend="c" if d == 0 else "t").fit()
+    f = m.get_forecast(months)
+    lo, hi = np.exp(f.conf_int(alpha=0.05).T / 100)
+    ahead = np.arange(60, 60 + months)
+    plt.plot(np.exp(price[-60:] / 100), color=INK); plt.plot(ahead, np.exp(f.predicted_mean / 100), color=RED)
+    plt.fill_between(ahead, lo, hi, color=BLUE, alpha=.2)
+    plt.xlabel("Months: the last 60, then the forecast"); plt.ylabel("Gasoline in Toronto (cents per litre)"); plt.show()
+    print(f"In {months} months: {np.exp(f.predicted_mean[-1] / 100):.1f} cents (95% range: {lo[-1]:.0f} to {hi[-1]:.0f})")"""),
+    head(14, "Find the demand curve", "14-simultaneous-equations", "The true slope is -1."),
     ("code", """@interact(demand=IntSlider(value=8, min=1, max=15), costs=IntSlider(value=8, min=1, max=15))
 def market(demand, costs):
     p, q, z = simulate.market(demand, costs, np.random.default_rng(1).standard_normal((3, 200)))
     ols, iv = simulate.iv(p, q, z)
     plt.scatter(q, p, s=10, color=GREY); plt.xlabel("Quantity"); plt.ylabel("Price"); plt.show()
     print(f"least squares {ols:.2f}    two stages {iv:.2f}    truth -1.00")"""),
-    head("14 and 15", "Systems, walks and leashes", "15-unit-roots-and-cointegration"),
+    head("15 and 16", "Systems, walks and leashes", "16-unit-roots-and-cointegration"),
     ("code", """from statsmodels.tsa.api import VAR
 from statsmodels.tsa.stattools import adfuller, coint
 
@@ -150,7 +166,7 @@ print(f"Is it tied to the Hong Kong dollar? Known rule: p = {adfuller(rates['cad
 print(f"The same, with an estimated rule:   p = {coint(rates['cad_per_usd'], rates['cad_per_hkd'], autolag='bic')[1]:.2f}")
 
 print("\\nTwo unrelated walks look related:", f"{simulate.unrelated_walks(200, 2000, np.random.default_rng(1))[0]:.0%} of the time")"""),
-    head(16, "Calm days and wild days", "16-garch"),
+    head(17, "ARCH and GARCH: calm days and wild days", "17-garch"),
     ("code", """r = returns()
 g = garch.fit(r)
 h = garch.variance(r - g["mean"], g["omega"], g["alpha"], g["beta"])

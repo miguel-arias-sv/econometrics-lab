@@ -1,0 +1,34 @@
+<script>
+// The language button: every English page has a Spanish twin under es/, with the same file name.
+(() => {
+  const offset = document.querySelector('meta[name="quarto:offset"]')?.content || "./";
+  const root = new URL(offset, location.href);
+  let page = decodeURIComponent(location.pathname).slice(decodeURIComponent(root.pathname).length);
+  if (page === "" || page.endsWith("/")) page += "index.html";
+  const spanish = page.startsWith("es/");
+  const target = new URL(spanish ? page.slice(3) : "es/" + page, root);
+
+  const globe = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">' +
+    '<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5M12 2.5C9.4 5.1 8.1 8.3 8.1 12s1.3 6.9 3.9 9.5"/></svg>';
+  const link = document.createElement("a");
+  link.className = "lang-switch";
+  link.href = target.href;
+  link.hreflang = link.lang = spanish ? "en" : "es";
+  link.title = spanish ? "Read this page in English" : "Leer esta página en español";
+  link.innerHTML = globe + `<span>${spanish ? "English" : "Español"}</span>`;
+  const bar = document.createElement("div");
+  bar.className = "lang-bar";
+  bar.append(link);
+  document.querySelector("main")?.prepend(bar);
+
+  const alternate = document.createElement("link");
+  Object.assign(alternate, { rel: "alternate", hreflang: link.hreflang, href: target.href });
+  document.head.append(alternate);
+
+  if (spanish) {  // the footer is shared by the whole site, so the Spanish words go in here
+    const left = document.querySelector(".nav-footer-left"), right = document.querySelector(".nav-footer-right");
+    if (left) left.innerHTML = left.innerHTML.replace("Text CC BY 4.0 · code MIT · built with Quarto", "Texto CC BY 4.0 · código MIT · hecho con Quarto");
+    if (right) right.innerHTML = right.innerHTML.replace("Adapted from Statistics Canada data", "Adaptado de datos de Statistics Canada");
+  }
+})();
+</script>

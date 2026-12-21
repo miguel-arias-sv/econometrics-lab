@@ -6,11 +6,11 @@ toc: false
 ```{=html}
 <div class="hero-art"><img src="assets/art/hero.svg" alt="Miguel's cartoon between a cloud of wages with a line through it and a gasoline pump with its price" width="1200" height="460"></div>
 <div class="hero">
-  <h2>Sixteen short lessons, two questions, one lab</h2>
+  <h2>Eighteen short lessons, two questions, one lab</h2>
   <p><strong>What explains a wage in Ontario? What moves the price at the pump?</strong> We start with a simple line and finish with
   the models that measure how nervous the dollar is. Move a slider and see what each method does, and when it fails.</p>
   <p>The wages, the gasoline prices and the dollars are real: <strong>Canadian open data</strong> from Statistics Canada.</p>
-  <a class="btn btn-primary" href="lessons/01-simple-regression.html">Start with Lesson 1</a>
+  <a class="btn btn-primary" href="lessons/00-start.html">Start with Lesson 0</a>
   <a class="btn btn-outline-primary" href="https://colab.research.google.com/github/miguel-arias-sv/econometrics-lab/blob/main/notebooks/econometrics-lab.ipynb">Open the notebook in Colab</a>
   <a class="btn btn-outline-secondary" href="connections.html">How the lessons connect</a>
 </div>
@@ -20,6 +20,7 @@ toc: false
 
 ```{=html}
 <div class="card-grid">
+  <a class="lesson-card" href="lessons/00-start.html"><img src="assets/art/lesson-0.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 0</div><div class="ttl">Before we start</div><div class="dsc">Colab in five steps, and six math tools.</div></div></a>
   <a class="lesson-card" href="lessons/01-simple-regression.html"><img src="assets/art/lesson-1.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 1</div><div class="ttl">Simple regression</div><div class="dsc">Draw the line through the cloud yourself.</div></div></a>
   <a class="lesson-card" href="lessons/02-intervals-and-tests.html"><img src="assets/art/lesson-2.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 2</div><div class="ttl">Confidence intervals and tests</div><div class="dsc">Fifty samples at once. How many miss the truth?</div></div></a>
   <a class="lesson-card" href="lessons/03-prediction-and-shape.html"><img src="assets/art/lesson-3.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 3</div><div class="ttl">Prediction, fit and shape</div><div class="dsc">What will a new worker earn?</div></div></a>
@@ -46,10 +47,11 @@ toc: false
 <div class="card-grid">
   <a class="lesson-card" href="lessons/08-time-series-regression.html"><img src="assets/art/lesson-8.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 8</div><div class="ttl">Regression with time</div><div class="dsc">From the oil well to the pump, month by month.</div></div></a>
   <a class="lesson-card" href="lessons/12-arma.html"><img src="assets/art/lesson-12.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 12</div><div class="ttl">ARMA models</div><div class="dsc">Build a series with memory.</div></div></a>
-  <a class="lesson-card" href="lessons/13-simultaneous-equations.html"><img src="assets/art/lesson-13.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 13</div><div class="ttl">When causes go both ways</div><div class="dsc">Find a demand curve that nobody can see.</div></div></a>
-  <a class="lesson-card" href="lessons/14-var.html"><img src="assets/art/lesson-14.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 14</div><div class="ttl">Systems that move together</div><div class="dsc">Send a shock and follow it.</div></div></a>
-  <a class="lesson-card" href="lessons/15-unit-roots-and-cointegration.html"><img src="assets/art/lesson-15.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 15</div><div class="ttl">Walks, leashes and false friends</div><div class="dsc">Two strangers look related. Are they?</div></div></a>
-  <a class="lesson-card" href="lessons/16-garch.html"><img src="assets/art/lesson-16.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 16</div><div class="ttl">Calm days and wild days</div><div class="dsc">Measure how nervous the dollar is.</div></div></a>
+  <a class="lesson-card" href="lessons/13-arima-arimax.html"><img src="assets/art/lesson-13.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 13</div><div class="ttl">ARIMA and ARIMAX</div><div class="dsc">Two futures for the pump, and a forecast race.</div></div></a>
+  <a class="lesson-card" href="lessons/14-simultaneous-equations.html"><img src="assets/art/lesson-14.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 14</div><div class="ttl">When causes go both ways</div><div class="dsc">Find a demand curve that nobody can see.</div></div></a>
+  <a class="lesson-card" href="lessons/15-var.html"><img src="assets/art/lesson-15.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 15</div><div class="ttl">Systems that move together</div><div class="dsc">Send a shock and follow it.</div></div></a>
+  <a class="lesson-card" href="lessons/16-unit-roots-and-cointegration.html"><img src="assets/art/lesson-16.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 16</div><div class="ttl">Walks, leashes and false friends</div><div class="dsc">Two strangers look related. Are they?</div></div></a>
+  <a class="lesson-card" href="lessons/17-garch.html"><img src="assets/art/lesson-17.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lesson 17</div><div class="ttl">ARCH and GARCH</div><div class="dsc">Measure how nervous the dollar is.</div></div></a>
 </div>
 ```
 

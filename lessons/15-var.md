@@ -1,15 +1,15 @@
 ---
-pagetitle: "Lesson 14 · Systems that move together"
+pagetitle: "Lesson 15 · Systems that move together"
 ---
 
-# Lesson 14 · Systems that move together
+# Lesson 15 · Systems that move together
 
 ::: {.lesson-meta}
 Reading: Brooks, chapter 7; Sims (1980); Granger (1969) · Live graph: send a shock
 :::
 
 ::: {.art}
-![](../assets/art/lesson-14.svg){fig-alt="Miguel's cartoon next to a drop of oil that makes waves and a gasoline pump"}
+![](../assets/art/lesson-15.svg){fig-alt="Miguel's cartoon next to a drop of oil that makes waves and a gasoline pump"}
 :::
 
 **In one sentence.** A VAR lets every variable depend on the past of all of them, and then we follow a surprise as it
@@ -20,7 +20,7 @@ travels through the system.
 Crude oil and gasoline, month by month. Choose where the surprise comes from. Then change the assumption about who may react at once.
 
 ::: {.lab data-lab="impulse"}
-![Answer of gasoline to a surprise in crude oil with two Cholesky orders](../figures/14-impulse.png)
+![Answer of gasoline to a surprise in crude oil with two Cholesky orders](../figures/15-impulse.png)
 :::
 
 ## How it works

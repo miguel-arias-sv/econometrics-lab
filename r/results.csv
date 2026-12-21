@@ -20,10 +20,13 @@
 "10 ordered degree",0.40646822
 "10 first cut",-0.59158798
 "12 theta",0.25575535
-"14 crude to gasoline F",2.2929951
-"14 gasoline to crude F",14.929637
-"15 dollar",-2.0076462
-"15 peg",-3.0217595
-"16 alpha",0.037910409
-"16 beta",0.95165289
-"16 loglik",-932.83377
+"13 walk theta",0.25575532
+"13 arimax crude",0.37385339
+"13 arimax theta",-0.20247824
+"15 crude to gasoline F",2.2929951
+"15 gasoline to crude F",14.929637
+"16 dollar",-2.0076462
+"16 peg",-3.0217595
+"17 alpha",0.037910409
+"17 beta",0.95165289
+"17 loglik",-932.83377

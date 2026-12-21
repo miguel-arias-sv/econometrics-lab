@@ -1,15 +1,15 @@
 ---
-pagetitle: "Lesson 15 · Walks, leashes and false friends"
+pagetitle: "Lesson 16 · Walks, leashes and false friends"
 ---
 
-# Lesson 15 · Walks, leashes and false friends
+# Lesson 16 · Walks, leashes and false friends
 
 ::: {.lesson-meta}
 Reading: Brooks, chapter 8; Granger and Newbold (1974); Engle and Granger (1987); Murray (1994) · Live graph: two strangers and a dog
 :::
 
 ::: {.art}
-![](../assets/art/lesson-15.svg){fig-alt="Miguel's cartoon next to two paths joined by a leash"}
+![](../assets/art/lesson-16.svg){fig-alt="Miguel's cartoon next to two paths joined by a leash"}
 :::
 
 **In one sentence.** Series that wander without a home can look related when they are not, so first find out if they
@@ -20,13 +20,13 @@ wander, and then if something ties them together.
 Two random walks, made separately. Press the button several times and look at the $t$ of the slope.
 
 ::: {.lab data-lab="walks"}
-![Two unrelated random walks and their changes](../figures/15-walks.png)
+![Two unrelated random walks and their changes](../figures/16-walks.png)
 :::
 
 With 200 days, the test finds a "significant" relation **83.5%** of the time. It should be 5%. And with 400 days it gets worse: 87.8%. This is
 the **spurious regression**. Compare the *changes* instead and the problem disappears.
 
-That is why Lessons 8, 12 and 14 use changes.
+That is why Lessons 8, 12, 13 and 15 use changes.
 
 ## Does it wander or does it come back?
 
@@ -48,7 +48,7 @@ clue. When the tests disagree, say so. Working with changes is the careful choic
 Two series can wander and still never be far from each other, like a person and a dog on a leash. That is **cointegration**, and the way the dog comes back is called **error correction**.
 
 ::: {.lab data-lab="leash"}
-![How often a test detects a leash, by its strength and the number of days](../figures/15-leash.png)
+![How often a test detects a leash, by its strength and the number of days](../figures/16-leash.png)
 :::
 
 ## A real leash, and a warning
@@ -56,7 +56,7 @@ Two series can wander and still never be far from each other, like a person and 
 Since 1983 the Hong Kong dollar is tied to the US dollar. Between 2017 and 2026, the US dollar moved between 1.20 and 1.46 Canadian dollars, but always between 7.72 and 7.85 Hong Kong
 dollars in our data.
 
-![The US dollar in Canadian dollars wanders; in Hong Kong dollars it stays in a narrow band](../figures/15-peg.png)
+![The US dollar in Canadian dollars wanders; in Hong Kong dollars it stays in a narrow band](../figures/16-peg.png)
 
 So we **know** that there is a leash. Do the tests see it, with ten years of daily data?
 

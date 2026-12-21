@@ -43,7 +43,7 @@ The line always passes through the point of the two averages, here 8.7 years and
 
 ::: {.callout-warning title="What the slope does not say"}
 It does not say that staying one more year **causes** 51 cents. Maybe good jobs keep people longer. The line describes;
-Lessons 4 and 13 show how hard it is to say more.
+Lessons 4 and 14 show how hard it is to say more.
 :::
 
 And be honest about the size: $R^2$ is 0.027. Tenure explains less than 3% of the differences between wages. The typical

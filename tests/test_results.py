@@ -28,13 +28,13 @@ def same(new, old, where=""):
         assert float(new) == pytest.approx(float(old), rel=1e-2, abs=3e-3), where
 
 
-@pytest.mark.parametrize("lesson", range(1, 17))
+@pytest.mark.parametrize("lesson", range(1, 18))
 def test_saved_results(lesson):
     same(results.LESSONS[lesson - 1](), LAB[f"lesson{lesson}"], f"lesson{lesson}")
 
 
 def in_python():
-    L = {i: LAB[f"lesson{i}"] for i in range(1, 17)}
+    L = {i: LAB[f"lesson{i}"] for i in range(1, 18)}
     return {
         "1 slope": L[1]["b"], "1 r2": L[1]["r2"], "2 low": L[2]["full"]["lo"], "2 high": L[2]["full"]["hi"], "3 log slope": L[3]["forms"][2]["b"][1],
         "4 age alone": L[4]["models"]["0"]["coef"]["age"]["b"], "4 age with tenure": L[4]["models"]["1"]["coef"]["age"]["b"],
@@ -42,9 +42,10 @@ def in_python():
         "7 usual se": L[7]["usual"]["degree"]["se"], "7 robust se": L[7]["robust"]["degree"]["se"], "8 same month": L[8]["lags"][2]["b"][0], "8 total": L[8]["lags"][2]["total"],
         "9 lr": L[9]["lr_test"]["lr"], "10 logit public": L[10]["logit"]["public"], "10 probit public": L[10]["probit"]["public"],
         "10 ordered degree": L[10]["ordered"]["b"]["degree"], "10 first cut": L[10]["ordered"]["cuts"][0], "12 theta": L[12]["ma"]["theta"],
-        "14 crude to gasoline F": L[14]["granger"]["crude to gasoline"]["F"], "14 gasoline to crude F": L[14]["granger"]["gasoline to crude"]["F"],
-        "15 dollar": L[15]["unit"]["dollar level"]["stat"], "15 peg": L[15]["peg"]["adf"]["stat"],
-        "16 alpha": L[16]["fit"]["alpha"], "16 beta": L[16]["fit"]["beta"], "16 loglik": L[16]["fit"]["loglik"],
+        "13 walk theta": L[13]["walk"]["theta"], "13 arimax crude": L[13]["arimax"]["b"][0], "13 arimax theta": L[13]["arimax"]["theta"],
+        "15 crude to gasoline F": L[15]["granger"]["crude to gasoline"]["F"], "15 gasoline to crude F": L[15]["granger"]["gasoline to crude"]["F"],
+        "16 dollar": L[16]["unit"]["dollar level"]["stat"], "16 peg": L[16]["peg"]["adf"]["stat"],
+        "17 alpha": L[17]["fit"]["alpha"], "17 beta": L[17]["fit"]["beta"], "17 loglik": L[17]["fit"]["loglik"],
     }
 
 

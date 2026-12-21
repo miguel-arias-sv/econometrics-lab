@@ -1,0 +1,69 @@
+---
+title: "Econometría que puedes mover"
+toc: false
+---
+
+```{=html}
+<div class="hero-art"><img src="../assets/art/hero.svg" alt="La caricatura de Miguel entre una nube de salarios con una recta y una bomba de gasolina con su precio" width="1200" height="460"></div>
+<div class="hero">
+  <h2>Dieciocho lecciones cortas, dos preguntas, un laboratorio</h2>
+  <p><strong>¿Qué explica un salario en Ontario? ¿Qué mueve el precio en la bomba?</strong> Empezamos con una recta simple y terminamos con
+  los modelos que miden qué tan nervioso está el dólar. Mueve un control y mira lo que hace cada método, y cuándo falla.</p>
+  <p>Los salarios, los precios de la gasolina y los dólares son reales: <strong>datos abiertos de Canadá</strong>, de Statistics Canada.</p>
+  <a class="btn btn-primary" href="lessons/00-start.html">Empieza con la Lección 0</a>
+  <a class="btn btn-outline-primary" href="https://colab.research.google.com/github/miguel-arias-sv/econometrics-lab/blob/main/notebooks/econometrics-lab.ipynb">Abrir el cuaderno en Colab</a>
+  <a class="btn btn-outline-secondary" href="connections.html">Cómo se conectan las lecciones</a>
+  <p class="small mt-3">El cuaderno de Colab y los textos dentro de las figuras están en inglés por ahora; el código es el mismo.</p>
+</div>
+```
+
+## ¿Qué explica un salario? {#wages}
+
+```{=html}
+<div class="card-grid">
+  <a class="lesson-card" href="lessons/00-start.html"><img src="../assets/art/lesson-0.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 0</div><div class="ttl">Antes de empezar</div><div class="dsc">Colab en cinco pasos, y seis herramientas de matemática.</div></div></a>
+  <a class="lesson-card" href="lessons/01-simple-regression.html"><img src="../assets/art/lesson-1.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 1</div><div class="ttl">Regresión simple</div><div class="dsc">Dibuja tú la recta a través de la nube.</div></div></a>
+  <a class="lesson-card" href="lessons/02-intervals-and-tests.html"><img src="../assets/art/lesson-2.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 2</div><div class="ttl">Intervalos de confianza y pruebas</div><div class="dsc">Cincuenta muestras a la vez. ¿Cuántas fallan?</div></div></a>
+  <a class="lesson-card" href="lessons/03-prediction-and-shape.html"><img src="../assets/art/lesson-3.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 3</div><div class="ttl">Predicción, ajuste y forma</div><div class="dsc">¿Cuánto ganará una persona nueva?</div></div></a>
+  <a class="lesson-card" href="lessons/04-multiple-regression.html"><img src="../assets/art/lesson-4.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 4</div><div class="ttl">Regresión múltiple</div><div class="dsc">Agrega un control y mira cómo desaparece un efecto.</div></div></a>
+  <a class="lesson-card" href="lessons/05-joint-tests-and-model-choice.html"><img src="../assets/art/lesson-5.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 5</div><div class="ttl">Pruebas conjuntas y cómo escoger un modelo</div><div class="dsc">¿A qué edad es más alto el salario?</div></div></a>
+  <a class="lesson-card" href="lessons/06-indicator-variables.html"><img src="../assets/art/lesson-6.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 6</div><div class="ttl">Variables indicadoras</div><div class="dsc">Dos grupos: otro nivel, otra pendiente.</div></div></a>
+  <a class="lesson-card" href="lessons/07-heteroskedasticity.html"><img src="../assets/art/lesson-7.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 7</div><div class="ttl">Cuando los errores no son iguales</div><div class="dsc">Una prueba al 5% que falla el 20% de las veces.</div></div></a>
+</div>
+```
+
+## Más allá del promedio {#beyond}
+
+```{=html}
+<div class="card-grid">
+  <a class="lesson-card" href="lessons/09-maximum-likelihood.html"><img src="../assets/art/lesson-9.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 9</div><div class="ttl">Máxima verosimilitud</div><div class="dsc">Sube a la cima de la montaña.</div></div></a>
+  <a class="lesson-card" href="lessons/10-logit-probit.html"><img src="../assets/art/lesson-10.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 10</div><div class="ttl">Logit, probit y probit ordenado</div><div class="dsc">Modela la probabilidad del sí.</div></div></a>
+  <a class="lesson-card" href="lessons/11-quantile-regression.html"><img src="../assets/art/lesson-11.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 11</div><div class="ttl">Regresión por cuantiles</div><div class="dsc">¿Quién gana con un sindicato: abajo o arriba?</div></div></a>
+</div>
+```
+
+## ¿Qué mueve el precio en la bomba, y el dólar? {#time}
+
+```{=html}
+<div class="card-grid">
+  <a class="lesson-card" href="lessons/08-time-series-regression.html"><img src="../assets/art/lesson-8.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 8</div><div class="ttl">Regresión con el tiempo</div><div class="dsc">Del pozo de petróleo a la bomba, mes a mes.</div></div></a>
+  <a class="lesson-card" href="lessons/12-arma.html"><img src="../assets/art/lesson-12.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 12</div><div class="ttl">Modelos ARMA</div><div class="dsc">Construye una serie con memoria.</div></div></a>
+  <a class="lesson-card" href="lessons/13-arima-arimax.html"><img src="../assets/art/lesson-13.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 13</div><div class="ttl">ARIMA y ARIMAX</div><div class="dsc">Dos futuros para la bomba, y una carrera de pronósticos.</div></div></a>
+  <a class="lesson-card" href="lessons/14-simultaneous-equations.html"><img src="../assets/art/lesson-14.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 14</div><div class="ttl">Cuando las causas van en dos sentidos</div><div class="dsc">Encuentra una curva de demanda que nadie puede ver.</div></div></a>
+  <a class="lesson-card" href="lessons/15-var.html"><img src="../assets/art/lesson-15.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 15</div><div class="ttl">Sistemas que se mueven juntos</div><div class="dsc">Manda un choque y síguelo.</div></div></a>
+  <a class="lesson-card" href="lessons/16-unit-roots-and-cointegration.html"><img src="../assets/art/lesson-16.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 16</div><div class="ttl">Caminatas, correas y falsos amigos</div><div class="dsc">Dos desconocidos parecen relacionados. ¿Lo están?</div></div></a>
+  <a class="lesson-card" href="lessons/17-garch.html"><img src="../assets/art/lesson-17.svg" alt="" loading="lazy" width="760" height="420"><div><div class="num">Lección 17</div><div class="ttl">ARCH y GARCH</div><div class="dsc">Mide qué tan nervioso está el dólar.</div></div></a>
+</div>
+```
+
+## Lo que vas a encontrar
+
+- **Python y R.** El mismo modelo en los dos lenguajes, y las pruebas corren cada ejemplo y comparan los números con el texto.
+- **Páginas livianas.** Los modelos se calculan de antemano, así que los gráficos abren de inmediato, también en un teléfono. Nada que
+  instalar.
+- **Simulaciones donde importa la verdad.** Los datos reales nunca te dicen la respuesta correcta. Cuando una lección la necesita, simulo, y lo
+  digo.
+- **Resultados que no salieron como se esperaba.** Pruebas que no coinciden, una relación famosa que los datos no pueden confirmar, un criterio
+  que escoge un modelo raro. Son parte del trabajo, así que están aquí.
+
+Hecho por [Miguel Arias](https://github.com/miguel-arias-sv). La caricatura soy yo.

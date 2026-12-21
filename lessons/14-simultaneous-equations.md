@@ -1,15 +1,15 @@
 ---
-pagetitle: "Lesson 13 · When causes go both ways"
+pagetitle: "Lesson 14 · When causes go both ways"
 ---
 
-# Lesson 13 · When causes go both ways
+# Lesson 14 · When causes go both ways
 
 ::: {.lesson-meta}
 Reading: Brooks, chapter 7 · Live graph: find the demand curve
 :::
 
 ::: {.art}
-![](../assets/art/lesson-13.svg){fig-alt="Miguel's cartoon next to a supply curve and a demand curve that cross"}
+![](../assets/art/lesson-14.svg){fig-alt="Miguel's cartoon next to a supply curve and a demand curve that cross"}
 :::
 
 **In one sentence.** If price moves quantity and quantity moves price, least squares mixes the two; an *instrument* that
@@ -21,7 +21,7 @@ This market is simulated, so we know the truth: when the price goes up by 1, peo
 the −1 back?
 
 ::: {.lab data-lab="market"}
-![Simulated market where demand moves most and where costs move most](../figures/13-market.png)
+![Simulated market where demand moves most and where costs move most](../figures/14-market.png)
 :::
 
 ## What goes wrong

@@ -1,7 +1,7 @@
 project:
   type: website
   output-dir: _site
-  render: [index.qmd, connections.md, data.md, references.md, "lessons/*.md"]
+  render: [index.qmd, connections.md, data.md, references.md, "lessons/*.md", es/index.qmd, es/connections.md, es/data.md, es/references.md, "es/lessons/*.md"]
   resources:
     - assets/data/lab.json
     - assets/art/*.svg
@@ -23,42 +23,84 @@ website:
   page-navigation: true
   bread-crumbs: false
   sidebar:
-    style: floating
-    logo: assets/art/miguel-head.svg
-    logo-alt: "Miguel's cartoon"
-    contents:
-      - text: "Start here"
-        href: index.qmd
-      - text: "How the lessons connect"
-        href: connections.md
-      - section: "What explains a wage?"
-        contents:
-          - { text: "1 · Simple regression", href: lessons/01-simple-regression.md }
-          - { text: "2 · Intervals and tests", href: lessons/02-intervals-and-tests.md }
-          - { text: "3 · Prediction and shape", href: lessons/03-prediction-and-shape.md }
-          - { text: "4 · Multiple regression", href: lessons/04-multiple-regression.md }
-          - { text: "5 · Joint tests, model choice", href: lessons/05-joint-tests-and-model-choice.md }
-          - { text: "6 · Indicator variables", href: lessons/06-indicator-variables.md }
-          - { text: "7 · Unequal errors", href: lessons/07-heteroskedasticity.md }
-      - section: "What moves the pump?"
-        contents:
-          - { text: "8 · Regression with time", href: lessons/08-time-series-regression.md }
-      - section: "Beyond the average"
-        contents:
-          - { text: "9 · Maximum likelihood", href: lessons/09-maximum-likelihood.md }
-          - { text: "10 · Logit and probit", href: lessons/10-logit-probit.md }
-          - { text: "11 · Quantile regression", href: lessons/11-quantile-regression.md }
-      - section: "Time and systems"
-        contents:
-          - { text: "12 · ARMA models", href: lessons/12-arma.md }
-          - { text: "13 · Causes both ways", href: lessons/13-simultaneous-equations.md }
-          - { text: "14 · VAR", href: lessons/14-var.md }
-          - { text: "15 · Walks and leashes", href: lessons/15-unit-roots-and-cointegration.md }
-          - { text: "16 · Calm and wild days", href: lessons/16-garch.md }
-      - section: "Behind the lab"
-        contents:
-          - { text: "The data", href: data.md }
-          - { text: "References", href: references.md }
+    - id: en
+      style: floating
+      logo: assets/art/miguel-head.svg
+      logo-alt: "Miguel's cartoon"
+      contents:
+        - text: "Start here"
+          href: index.qmd
+        - text: "How the lessons connect"
+          href: connections.md
+        - section: "What explains a wage?"
+          contents:
+            - { text: "0 · Before we start", href: lessons/00-start.md }
+            - { text: "1 · Simple regression", href: lessons/01-simple-regression.md }
+            - { text: "2 · Intervals and tests", href: lessons/02-intervals-and-tests.md }
+            - { text: "3 · Prediction and shape", href: lessons/03-prediction-and-shape.md }
+            - { text: "4 · Multiple regression", href: lessons/04-multiple-regression.md }
+            - { text: "5 · Joint tests, model choice", href: lessons/05-joint-tests-and-model-choice.md }
+            - { text: "6 · Indicator variables", href: lessons/06-indicator-variables.md }
+            - { text: "7 · Unequal errors", href: lessons/07-heteroskedasticity.md }
+        - section: "What moves the pump?"
+          contents:
+            - { text: "8 · Regression with time", href: lessons/08-time-series-regression.md }
+        - section: "Beyond the average"
+          contents:
+            - { text: "9 · Maximum likelihood", href: lessons/09-maximum-likelihood.md }
+            - { text: "10 · Logit and probit", href: lessons/10-logit-probit.md }
+            - { text: "11 · Quantile regression", href: lessons/11-quantile-regression.md }
+        - section: "Time and systems"
+          contents:
+            - { text: "12 · ARMA models", href: lessons/12-arma.md }
+            - { text: "13 · ARIMA and ARIMAX", href: lessons/13-arima-arimax.md }
+            - { text: "14 · Causes both ways", href: lessons/14-simultaneous-equations.md }
+            - { text: "15 · VAR", href: lessons/15-var.md }
+            - { text: "16 · Walks and leashes", href: lessons/16-unit-roots-and-cointegration.md }
+            - { text: "17 · ARCH and GARCH", href: lessons/17-garch.md }
+        - section: "Behind the lab"
+          contents:
+            - { text: "The data", href: data.md }
+            - { text: "References", href: references.md }
+    - id: es
+      style: floating
+      logo: assets/art/miguel-head.svg
+      logo-alt: "La caricatura de Miguel"
+      contents:
+        - text: "Empieza aquí"
+          href: es/index.qmd
+        - text: "Cómo se conectan las lecciones"
+          href: es/connections.md
+        - section: "¿Qué explica un salario?"
+          contents:
+            - { text: "0 · Antes de empezar", href: es/lessons/00-start.md }
+            - { text: "1 · Regresión simple", href: es/lessons/01-simple-regression.md }
+            - { text: "2 · Intervalos y pruebas", href: es/lessons/02-intervals-and-tests.md }
+            - { text: "3 · Predicción y forma", href: es/lessons/03-prediction-and-shape.md }
+            - { text: "4 · Regresión múltiple", href: es/lessons/04-multiple-regression.md }
+            - { text: "5 · Pruebas conjuntas, modelos", href: es/lessons/05-joint-tests-and-model-choice.md }
+            - { text: "6 · Variables indicadoras", href: es/lessons/06-indicator-variables.md }
+            - { text: "7 · Errores desiguales", href: es/lessons/07-heteroskedasticity.md }
+        - section: "¿Qué mueve la bomba?"
+          contents:
+            - { text: "8 · Regresión con el tiempo", href: es/lessons/08-time-series-regression.md }
+        - section: "Más allá del promedio"
+          contents:
+            - { text: "9 · Máxima verosimilitud", href: es/lessons/09-maximum-likelihood.md }
+            - { text: "10 · Logit y probit", href: es/lessons/10-logit-probit.md }
+            - { text: "11 · Regresión por cuantiles", href: es/lessons/11-quantile-regression.md }
+        - section: "Tiempo y sistemas"
+          contents:
+            - { text: "12 · Modelos ARMA", href: es/lessons/12-arma.md }
+            - { text: "13 · ARIMA y ARIMAX", href: es/lessons/13-arima-arimax.md }
+            - { text: "14 · Causas en dos sentidos", href: es/lessons/14-simultaneous-equations.md }
+            - { text: "15 · VAR", href: es/lessons/15-var.md }
+            - { text: "16 · Caminatas y correas", href: es/lessons/16-unit-roots-and-cointegration.md }
+            - { text: "17 · ARCH y GARCH", href: es/lessons/17-garch.md }
+        - section: "Detrás del laboratorio"
+          contents:
+            - { text: "Los datos", href: es/data.md }
+            - { text: "Referencias", href: es/references.md }
   page-footer:
     left: "Text CC BY 4.0 · code MIT · built with Quarto"
     right: "Adapted from Statistics Canada data"
@@ -73,6 +115,7 @@ format:
       dark: [darkly, styles/theme-dark.scss, styles/rules.scss]
     respect-user-color-scheme: true
     css: styles/lab.css
+    include-after-body: assets/language.html
     grid: { sidebar-width: 250px, body-width: 900px, margin-width: 220px }
     toc: true
     toc-depth: 2

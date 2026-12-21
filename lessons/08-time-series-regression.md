@@ -18,7 +18,7 @@ model the first one and correct for the second one.
 ## A new question
 
 **What moves the price at the pump?** From here on we use monthly prices in Toronto since 2005, and the price of crude
-oil in Canada. We work with *changes in percent*; Lesson 15 explains why.
+oil in Canada. We work with *changes in percent*; Lesson 16 explains why.
 
 ## Try it
 
